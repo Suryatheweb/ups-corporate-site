@@ -29,23 +29,25 @@ export default function Service() {
           </p>
         </Reveal>
 
-        <Reveal className="contentbox" delay={80}>
-          <div className="pictxtbox">
-            <div className="pictxtbox-pic">
-              <img src={images.service} alt={site.service.cardTitle} loading="lazy" />
-            </div>
-            <div className="pictxtbox-txt">
-              <div className="pictxtbox-inner">
-                <h2 className="ttl_fwb">{site.service.cardTitle}</h2>
-                <ul>
-                  {site.service.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
+        {site.service.cards.map((card, index) => (
+          <Reveal className="contentbox" delay={80} key={card.title}>
+            <div className="pictxtbox">
+              <div className="pictxtbox-pic">
+                <img src={images.service} alt={card.title} loading="lazy" />
+              </div>
+              <div className="pictxtbox-txt">
+                <div className="pictxtbox-inner">
+                  <h2 className="ttl_fwb">{card.title}</h2>
+                  <ul>
+                    {card.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        ))}
       </div>
     </>
   )
