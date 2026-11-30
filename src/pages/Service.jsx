@@ -29,11 +29,11 @@ export default function Service() {
           </p>
         </Reveal>
 
-        {site.service.cards.map((card, index) => (
+        {site.service.cards.map((card) => (
           <Reveal className="contentbox" delay={80} key={card.title}>
             <div className="pictxtbox">
               <div className="pictxtbox-pic">
-                <img src={images.service} alt={card.title} loading="lazy" />
+                <img src={card.image} alt={card.title} loading="lazy" />
               </div>
               <div className="pictxtbox-txt">
                 <div className="pictxtbox-inner">

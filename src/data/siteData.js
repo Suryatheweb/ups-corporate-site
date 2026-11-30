@@ -2,11 +2,17 @@ const base = import.meta.env.BASE_URL
 
 export const images = {
   hero: `${base}images/top_mv.jpg`,
+  hero2: `${base}images/top_mv_2.jpg`,
+  hero3: `${base}images/top_mv_3.jpg`,
   message: `${base}images/mv_message.jpg`,
   service: `${base}images/mv_service.jpg`,
+  serviceEcommerce: `${base}images/service_ecommerce.jpg`,
+  serviceBuyback: `${base}images/service_buyback.jpg`,
   company: `${base}images/mv_company.jpg`,
   contact: `${base}images/contact_mv.jpg`,
 }
+
+export const heroSlides = [images.hero, images.hero2, images.hero3]
 
 export const navigation = [
   { to: '/', label: 'トップ', en: 'TOP', end: true },
@@ -30,8 +36,9 @@ export const site = {
   postal: '〒211-0004',
   address: '神奈川県川崎市中原区新丸子東二丁目896番46号 エストゥルース武蔵小杉603',
 
-  // TODO: Googleマップの「地図を埋め込む」URLを貼り付けてください。
-  mapEmbedUrl: '',
+  // Googleマップの埋め込みURL（住所から自動生成）
+  mapEmbedUrl:
+    'https://www.google.com/maps?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E4%B8%AD%E5%8E%9F%E5%8C%BA%E6%96%B0%E4%B8%B8%E5%AD%90%E6%9D%B1%E4%BA%8C%E4%B8%81%E7%9B%AE896%E7%95%AA46%E5%8F%B7%20%E3%82%A8%E3%82%B9%E3%83%88%E3%82%A5%E3%83%AB%E3%83%BC%E3%82%B9%E6%AD%A6%E8%94%B5%E5%B0%8F%E6%9D%89603&z=16&hl=ja&output=embed',
 
   // TODO: Formspree などの送信先URLを設定するとフォームが実際に送信されます。
   // 例: 'https://formspree.io/f/xxxxxxx'
@@ -61,6 +68,7 @@ export const site = {
     cards: [
       {
         title: 'ネット通販事業',
+        image: images.serviceEcommerce,
         points: [
           '自社ECサイトによる商品の企画・販売',
           'ECモール（Amazon・楽天等）を利用した商品の販売',
@@ -69,6 +77,7 @@ export const site = {
       },
       {
         title: '出張買取事業',
+        image: images.serviceBuyback,
         points: [
           'ご自宅・事務所までお伺いする出張買取',
           '家具・家電・ブランド品など幅広いジャンルに対応',

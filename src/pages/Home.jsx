@@ -1,10 +1,11 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import NewsList from '../components/NewsList'
 import Reveal from '../components/Reveal'
 import SectionTitle from '../components/SectionTitle'
 import WaterScroll from '../components/WaterScroll'
 import usePageMeta from '../hooks/usePageMeta'
-import { images, site } from '../data/siteData'
+import { heroSlides, images, site } from '../data/siteData'
 
 const features = [
   {
@@ -35,14 +36,28 @@ const features = [
 
 export default function Home() {
   usePageMeta(null, '合同会社アップスのホームページです。')
+  const [activeSlide, setActiveSlide] = useState(0)
+
+  useEffect(() => {
+    if (heroSlides.length < 2) return undefined
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length)
+    }, 3000)
+    return () => clearInterval(timer)
+  }, [])
 
   return (
     <>
-      <section
-        className="hero"
-        style={{ backgroundImage: `url(${images.hero})` }}
-        aria-label="メインビジュアル"
-      >
+      <section className="hero" aria-label="メインビジュアル">
+        <div className="hero-slides" aria-hidden="true">
+          {heroSlides.map((src, index) => (
+            <div
+              key={src}
+              className={`hero-slide${index === activeSlide ? ' is-active' : ''}`}
+              style={{ backgroundImage: `url(${src})` }}
+            />
+          ))}
+        </div>
         <div className="hero-overlay" aria-hidden="true" />
         <WaterScroll />
         <div className="hero-content">
