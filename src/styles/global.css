@@ -934,12 +934,13 @@ a.news-item:hover {
   width: 54%;
   height: 400px;
   overflow: hidden;
+  background: #fff;
 }
 
 .pictxtbox-pic img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
