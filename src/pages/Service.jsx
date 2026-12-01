@@ -1,6 +1,7 @@
 import Breadcrumb from '../components/Breadcrumb'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
+import Slideshow from '../components/Slideshow'
 import usePageMeta from '../hooks/usePageMeta'
 import { images, site } from '../data/siteData'
 
@@ -33,7 +34,7 @@ export default function Service() {
           <Reveal className="contentbox" delay={80} key={card.title}>
             <div className="pictxtbox">
               <div className="pictxtbox-pic">
-                <img src={card.image} alt={card.title} loading="lazy" />
+                <Slideshow images={card.images} alt={card.title} />
               </div>
               <div className="pictxtbox-txt">
                 <div className="pictxtbox-inner">

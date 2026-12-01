@@ -1,4 +1,5 @@
 const base = import.meta.env.BASE_URL
+const asset = (file) => `${base}images/${encodeURIComponent(file)}`
 
 export const images = {
   hero: `${base}images/top_mv.jpg`,
@@ -6,8 +7,14 @@ export const images = {
   hero3: `${base}images/top_mv_3.jpg`,
   message: `${base}images/mv_message.jpg`,
   service: `${base}images/mv_service.jpg`,
-  serviceEcommerce: `${base}images/service_ecommerce.jpg`,
-  serviceBuyback: `${base}images/service_buyback.jpg`,
+  serviceEcommerce: [
+    asset('Japanese E-Commerce Business Banner.png'),
+    asset('ネット通販事業の日本風プロモーション.png'),
+  ],
+  serviceBuyback: [
+    asset('出張買取サービスのご案内.png'),
+    asset('Luxury Goods Pickup and Inspection.png'),
+  ],
   company: `${base}images/mv_company.jpg`,
   contact: `${base}images/contact_mv.jpg`,
 }
@@ -68,7 +75,7 @@ export const site = {
     cards: [
       {
         title: 'ネット通販事業',
-        image: images.serviceEcommerce,
+        images: images.serviceEcommerce,
         points: [
           '自社ECサイトによる商品の企画・販売',
           'ECモール（Amazon・楽天等）を利用した商品の販売',
@@ -77,7 +84,7 @@ export const site = {
       },
       {
         title: '出張買取事業',
-        image: images.serviceBuyback,
+        images: images.serviceBuyback,
         points: [
           'ご自宅・事務所までお伺いする出張買取',
           '家具・家電・ブランド品など幅広いジャンルに対応',
