@@ -926,13 +926,14 @@ a.news-item:hover {
 /* ========== Service ========== */
 .pictxtbox {
   position: relative;
+  min-height: 400px;
+  padding-bottom: 40px;
 }
 
 .pictxtbox-pic {
-  width: 100%;
-  aspect-ratio: 16 / 9;
+  width: 54%;
+  height: 400px;
   overflow: hidden;
-  background: #f4f7fa;
 }
 
 .pictxtbox-pic img {
@@ -964,8 +965,13 @@ a.news-item:hover {
 }
 
 .pictxtbox-txt {
-  width: 100%;
-  padding: 34px 4px 0;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  padding: 46px 44px;
+  background: #fff;
+  box-shadow: var(--shadow);
 }
 
 .pictxtbox-txt .ttl_fwb {
@@ -1637,12 +1643,13 @@ a.news-item:hover {
 
   .pictxtbox-pic {
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
+    height: 260px;
   }
 
   .pictxtbox-txt {
-    padding: 24px 2px 0;
+    position: static;
+    width: 100%;
+    padding: 30px 24px;
     box-shadow: none;
   }
 
